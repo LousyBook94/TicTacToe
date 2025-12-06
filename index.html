@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Epic Tic Tac Toe Game ✨</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00d9ff">
+</head>
+<body>
+    <div class="main-container">
+        <h1>🎮 Tic Tac Toe</h1>
+        
+        <div class="content-wrapper">
+            <div class="game-section">
+                <div class="game-board" id="gameBoard">
+                    <!-- Cells will be generated dynamically -->
+                </div>
+
+                <div id="current-turn">Your turn! (X)</div>
+
+                <div id="timer" class="timer-display" style="display: none;">Time: --</div>
+
+                <div class="score-line">Wins: <span id="wins">0</span> | Losses: <span id="losses">0</span> | Ties: <span id="ties">0</span></div>
+
+                <div class="game-controls">
+                    <button id="aiFirstBtn" class="ai-first-btn" style="display: none;">🤖 AI First</button>
+                    <button id="newGameBtn" class="restart-btn">New Game</button>
+                </div>
+            </div>
+
+            <div class="controls-panel">
+                <div class="mode-selector">
+                    <label for="gameMode">🎮 Game Mode</label>
+                    <select id="gameMode" class="mode-dropdown">
+                        <option value="classic">🎯 Classic (3x3)</option>
+                        <option value="4x4">🏁 4x4 Board</option>
+                        <option value="5x5">🎪 5x5 Board</option>
+                        <option value="time-attack">⏰ Time Attack</option>
+                        <option value="blitz">⚡ Blitz</option>
+                    </select>
+                </div>
+
+                <div class="difficulty-selector">
+                    <label for="difficulty">🤖 AI Difficulty</label>
+                    <select id="difficulty" class="difficulty-dropdown">
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                        <option value="adaptive" selected>Adaptive</option>
+                        <option value="custom">Custom</option>
+                        <option value="impossible">Impossible</option>
+                    </select>
+                    <div id="adaptiveStats" class="adaptive-stats" style="display: none;">
+                        <div>Performance: <span id="performanceScore">0.0</span></div>
+                        <div>Current Optimal: <span id="currentOptimal">70</span>%</div>
+                        <div>
+                            <label for="sensitivitySlider">Sensitivity: <span id="sensitivityValue">5</span>%</label>
+                            <input type="range" id="sensitivitySlider" min="1" max="20" value="5" step="1">
+                        </div>
+                    </div>
+                    <div id="customDifficultyControls" class="custom-controls" style="display: none;">
+                        <label for="optimalSlider">Optimal Play: <span id="optimalValue">70</span>%</label>
+                        <input type="range" id="optimalSlider" min="0" max="100" value="70" step="1">
+                    </div>
+                    <span id="difficultyInfo" class="info-icon" title="Click for difficulty details">ℹ️</span>
+                </div>
+
+                <button id="installBtn" class="install-btn" style="display: none;">📱 Install App</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Result Modal -->
+    <div id="resultModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2 id="resultTitle">Game Over!</h2>
+            <div id="resultMessage"></div>
+            <div class="modal-buttons">
+                <button id="playAgainBtn">Play Again</button>
+                <button id="closeModalBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Difficulty Info Modal -->
+    <div id="difficultyModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>🎯 Difficulty Levels Explained</h2>
+            <div>
+                <h3>🐥 Easy</h3>
+                <p>Mostly random moves, but occasionally blocks obvious winning moves (40% chance). Perfect for beginners! 🌱</p>
+
+                <h3>🧠 Medium</h3>
+                <p>70% optimal play using advanced AI, 30% random moves. Balanced challenge for intermediate players. ⚖️</p>
+
+                <h3>💀 Hard</h3>
+                <p>98% optimal play, 2% random moves. Nearly unbeatable with occasional mistakes! 🧮🎲</p>
+
+                <h3>📈 Adaptive</h3>
+                <p>AI learns from your performance! Gets harder when you win, easier when you lose. Shows live stats and sensitivity control! 📊🎛️</p>
+
+                <h3>⚙️ Custom</h3>
+                <p>Set your own optimal play percentage with the slider! From 0% (pure random) to 100% (unbeatable). 🎛️</p>
+
+                <h3>👹 Impossible</h3>
+                <p>100% optimal play with INSTANT response! No delay, no mercy! ⚡🔥💨</p>
+
+                <h2>🎮 Game Modes Explained</h2>
+
+                <h3>🎯 Classic (3x3)</h3>
+                <p>Standard Tic Tac Toe with 3x3 grid. First to get 3 in a row wins! 🎯</p>
+
+                <h3>🏁 4x4 Board</h3>
+                <p>Larger 4x4 grid, first to get 4 in a row wins. More complex strategy! 🧠</p>
+
+                <h3>🎪 5x5 Board</h3>
+                <p>Even larger 5x5 grid, first to get 5 in a row wins. Ultimate challenge! 💪</p>
+
+                <h3>⏰ Time Attack</h3>
+                <p>Classic 3x3 with a 30-second timer! Make your moves quickly or lose! ⏳⚡</p>
+
+                <h3>⚡ Blitz</h3>
+                <p>Classic 3x3 with only 10 seconds! Ultra-fast gameplay, no time to think! 🏃‍♂️💨</p>
+            </div>
+            <div class="modal-buttons">
+                <button id="closeDifficultyModalBtn">Got it! 👍</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div id="confettiContainer" class="confetti-container"></div>
+    
+    <!-- Mouse Trail Effects Container -->
+    <div id="mouseTrailContainer" class="mouse-trail-container"></div>
+    
+    <!-- Interactive Hologram Overlay -->
+    <div id="hologramOverlay" class="hologram-overlay"></div>
+
+    <!-- Epic Mouse Tracking Script -->
+    <script src="epic-mouse-tracker.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
