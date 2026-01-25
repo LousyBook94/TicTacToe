@@ -65,7 +65,7 @@ Visit the live demo: [GitHub Pages Link](https://lousybook94.github.io/TicTacToe
 ### Option 3: Local Development
 ```bash
 # Clone the repository
-git clone https://github.com/LousyBook94/TicTacToe.git
+git clone https://github.com/notlousybook/TicTacToe.git
 
 # Navigate to the project
 cd TicTacToe
